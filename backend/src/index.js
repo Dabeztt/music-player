@@ -7,11 +7,14 @@ import authRoutes from "./routes/auth.js";
 import songRoutes from "./routes/song.js";
 import albumRoutes from "./routes/album.js";
 import statRoutes from "./routes/stat.js";
+import { connectDB } from "./lib/db.js";
 
 dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT;
+
+app.use(express.json());
 
 app.use("/api/users", userRoutes);
 app.use("/api/admin", adminRoutes);
@@ -22,4 +25,5 @@ app.use("/api/stats", statRoutes);
 
 app.listen(PORT, () => {
   console.log("Sever is running on port " + PORT);
+  connectDB();
 });
