@@ -1,5 +1,5 @@
-import Song from "../models/song.js";
-import Album from "../models/album.js";
+import { Song } from "../models/song.js";
+import { Album } from "../models/album.js";
 import cloudinary from "../lib/cloudinary.js";
 
 const uploadToCloudinary = async (file) => {
