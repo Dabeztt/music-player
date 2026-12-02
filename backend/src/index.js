@@ -17,9 +17,14 @@ dotenv.config();
 
 const _dirname = path.resolve();
 const app = express();
-const PORT = process.env.PORT;
+const PORT = process.env.PORT || 5000;
 
-app.use(cors({ origin: "http://localhost:3000", credentials: true }));
+app.use(
+  cors({
+    origin: process.env.CLIENT_URL || "http://localhost:3000",
+    credentials: true,
+  })
+);
 
 app.use(express.json());
 app.use(clerkMiddleware());
@@ -51,6 +56,6 @@ app.use((err, req, res, next) => {
 });
 
 app.listen(PORT, () => {
-  console.log("Sever is running on port " + PORT);
+  console.log("Server is running on port " + PORT);
   connectDB();
 });

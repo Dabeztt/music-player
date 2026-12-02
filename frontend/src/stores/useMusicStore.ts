@@ -1,9 +1,10 @@
 import { axiosInstance } from "@/lib/axios";
+import type { Album, Song } from "@/types";
 import { create } from "zustand";
 
 interface MusicStore {
-  songs: any;
-  albums: any;
+  songs: Song[];
+  albums: Album[];
   isLoading: boolean;
   error: string | null;
 
@@ -19,10 +20,12 @@ export const useMusicStore = create<MusicStore>((set) => ({
   fetchAlbums: async () => {
     set({ isLoading: true, error: null });
     try {
-      const response = await axiosInstance.get("/albums");
+      const response = await axiosInstance.get<Album[]>("/albums");
       set({ albums: response.data });
     } catch (error: any) {
-      set({ error: error.response.data.message });
+      set({
+        error: error?.response?.data?.message || "Failed to fetch albums",
+      });
     } finally {
       set({ isLoading: false });
     }

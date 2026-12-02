@@ -1,17 +1,18 @@
 {
   "name": "backend",
   "version": "1.0.0",
-  "main": "index.js",
+  "main": "src/index.js",
   "scripts": {
     "dev": "nodemon src/index.js",
+    "start": "node src/index.js",
     "seed:songs": "node src/seeds/songs.js",
     "seed:albums": "node src/seeds/albums.js"
   },
   "keywords": [],
   "type": "module",
-  "author": "",
+  "author": "Dabeztt",
   "license": "ISC",
-  "description": "",
+  "description": "Backend API for Datmusik music player",
   "dependencies": {
     "@clerk/express": "^1.7.3",
     "cloudinary": "^2.7.0",
